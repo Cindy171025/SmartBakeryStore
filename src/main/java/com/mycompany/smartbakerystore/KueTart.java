@@ -17,7 +17,7 @@ public class KueTart extends Kue implements DapatDibungkus, DapatDiskon {
 
     @Override
     public void bungkus() {
-        System.out.println("[Kue Tart] Mengemas " + getNama() + " dengan kotak kue mewah berpita.");
+        System.out.println("[Kue Tart] Mengemas " + getNama() + " ke dalam kotak tart.");
     }
 
     @Override
@@ -28,6 +28,12 @@ public class KueTart extends Kue implements DapatDibungkus, DapatDiskon {
     @Override
     public void jenisPenyajian() {
         System.out.println("-> Penyajian Kue Tart: Disajikan dalam box khusus ulang tahun lengkap dengan pisau.");
+    }
+
+    @Override
+    public String getInfoTeks() {
+        return String.format("[Kue Tart] %s | Tier %.1f x Rp %.0f | Total: Rp %.0f | Diskon: Rp %.0f | Kotak",
+                this.nama, this.ukuranTier, this.hargaDasarTart, this.hitungHarga(), this.hitungDiskon());
     }
 
     @Override

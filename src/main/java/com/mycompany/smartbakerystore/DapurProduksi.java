@@ -12,4 +12,9 @@ public class DapurProduksi {
     public void mulaiPanggang() {
         System.out.println("-> " + namaDapur + " diaktifkan. Kapasitas oven: " + kapasitasOven + " baki.");
     }
+
+    @Override
+    public String toString() {
+        return namaDapur + " (Oven: " + kapasitasOven + " baki)";
+    }
 }

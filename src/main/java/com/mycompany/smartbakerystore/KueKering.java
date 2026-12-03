@@ -17,12 +17,23 @@ public class KueKering extends Kue implements DapatDibungkus, DapatDiskon {
 
     @Override
     public void bungkus() {
-        System.out.println("[Kue Kering] Dikemas dalam jar toples kedap udara.");
+        System.out.println("[Kue Kering] Mengemas " + getNama() + " ke dalam toples / box.");
     }
 
     @Override
     public double hitungDiskon() {
         return hitungHarga() * 0.10; // Diskon 10%
+    }
+
+    @Override
+    public void jenisPenyajian() {
+        System.out.println("-> Penyajian Kue Kering: Disajikan di piring saji atau toples.");
+    }
+
+    @Override
+    public String getInfoTeks() {
+        return String.format("[Kue Kering] %s | %d pcs x Rp %.0f | Total: Rp %.0f | Diskon: Rp %.0f | Toples/Box",
+                this.nama, this.jumlahPcs, this.hargaPerPcs, this.hitungHarga(), this.hitungDiskon());
     }
 
     @Override

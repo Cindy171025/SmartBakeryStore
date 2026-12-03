@@ -1,6 +1,9 @@
 package com.mycompany.smartbakerystore;
 
-public abstract class Kue {
+import java.io.Serializable;
+
+public abstract class Kue implements Serializable {
+    private static final long serialVersionUID = 1L;
     protected String nama;
     protected double harga;
     public static int totalKueBerhasilDibuat = 0;
@@ -22,6 +25,11 @@ public abstract class Kue {
     }
 
     public abstract double hitungHarga();
+
+    public String getInfoTeks() {
+        return String.format("%s | Dasar: Rp %.0f | Akhir: Rp %.0f",
+                this.nama, this.harga, this.hitungHarga());
+    }
 
     @Override
     public String toString() {

@@ -1,0 +1,17 @@
+Pelanggan: cindy (1) | Produk: lapis | Total: Rp 30000.0
+Pelanggan: cindy (1) | Produk: Nastar Keju | Total: Rp 1320000.0
+Pelanggan: cindy (1) | Produk: lapis | Beli: 2 | Total: Rp 10000
+Pelanggan: cindy (1) | Produk: Nastar Keju | Beli: 2 | Total: Rp 110000
+Pelanggan: cindy (1) | Produk: Nastar Keju | Beli: 1 | Diskon: Rp 5500 | Total: Rp 49500 | Kemasan: Dibungkus
+Pelanggan: cindy (1) | Produk: lapis | Beli: 1 | Diskon: Rp 250 | Total: Rp 4750
+Pelanggan: cindy (1) | Produk: Nastar Keju | Beli: 1 | Diskon: Rp 5500 | Total: Rp 49500 | Kemasan: Dibungkus
+Pelanggan: cindy (1) | Produk: Nastar Keju | Beli: 1 | Diskon: Rp 5500 | Total: Rp 49500 | Kemasan: Dibungkus
+Pelanggan: cindy (1) | Produk: getuk | Beli: 5 | Diskon: Rp 2500 | Total: Rp 22500 | Kemasan: Dibungkus
+Pelanggan: cindy (1) | Produk: kue talam | Beli: 5 | Diskon: Rp 1750 | Total: Rp 33250 | Kemasan: Dibungkus
+Pelanggan: cindy (1) | Produk: kue talam | Beli: 2 | Diskon: Rp 700 | Total: Rp 13300 | Kemasan: Dibungkus
+Pelanggan: isti (2) | Produk: kua nastar | Beli: 2 | Diskon: Rp 16000 | Total: Rp 144000 | Kemasan: Dibungkus
+Pelanggan: cindy (1) | Produk: kua nastar | Beli: 1 | Diskon: Rp 8000 | Total: Rp 72000 | Kemasan: Dibungkus
+Pelanggan: cindy (1) | Produk: getuk | Beli: 1 | Diskon: Rp 500 | Total: Rp 4500 | Kemasan: Dibungkus
+Pelanggan: cindy (1) | Produk: kue talam | Beli: 6 | Diskon: Rp 2100 | Total: Rp 39900 | Kemasan: Dibungkus
+Pelanggan: cindy (1) | Produk: kua nastar | Beli: 5 | Diskon: Rp 40000 | Total: Rp 360000 | Kemasan: Dibungkus
+Pelanggan: cindy (1) | Produk: getuk | Beli: 44 | Diskon: Rp 22000 | Total: Rp 198000 | Kemasan: Dibungkus
