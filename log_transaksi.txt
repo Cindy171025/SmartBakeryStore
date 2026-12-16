@@ -15,3 +15,21 @@ Pelanggan: cindy (1) | Produk: getuk | Beli: 1 | Diskon: Rp 500 | Total: Rp 4500
 Pelanggan: cindy (1) | Produk: kue talam | Beli: 6 | Diskon: Rp 2100 | Total: Rp 39900 | Kemasan: Dibungkus
 Pelanggan: cindy (1) | Produk: kua nastar | Beli: 5 | Diskon: Rp 40000 | Total: Rp 360000 | Kemasan: Dibungkus
 Pelanggan: cindy (1) | Produk: getuk | Beli: 44 | Diskon: Rp 22000 | Total: Rp 198000 | Kemasan: Dibungkus
+Pelanggan: Suci (3) | Produk: kue talam | Beli: 3 | Diskon: Rp 1050 | Total: Rp 19950 | Kemasan: Dibungkus
+Pelanggan: Suci (3) | Produk: getuk | Beli: 1 | Diskon: Rp 250 | Total: Rp 4750 | Kemasan: Dibungkus
+[2026-12-16 16:15:21] Tgl: 2026-12-16 | Pelanggan: suci | Kue: kue talam | Qty: 10 | Total: Rp 1890000
+[2026-12-16 16:17:10] Tgl: 2026-12-16 | Pelanggan: suci | Kue: kua nastar | Qty: 1 | Total: Rp 1360000
+[2026-12-16 16:29:04] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: kua nastar | Qty: 5 | Total: Rp 6800000
+[2026-12-16 16:31:10] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: lapis | Qty: 1 | Total: Rp 250000
+[2026-12-16 16:36:05] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: kua nastar | Qty: 1 | Total: Rp 80000
+[2026-12-16 16:36:53] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: kue talam | Qty: 1 | Total: Rp 189000
+[2026-12-16 16:45:34] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: kua nastar | Qty: 1 | Total: Rp 80000
+[2026-12-16 16:45:46] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: getuk | Qty: 1 | Total: Rp 5000
+[2026-12-16 16:45:58] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: kue talam | Qty: 1 | Total: Rp 7000
+[2026-12-16 16:47:38] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: kue coklat | Qty: 10 | Total: Rp 100000
+[2026-12-16 16:51:13] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: kua nastar | Qty: 1 | Diskon: Rp 0 | Total: Rp 80000 | Kemasan: Box Mika Kecil
+[2026-12-16 16:52:15] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: getuk | Qty: 10 | Diskon: Rp 0 | Total: Rp 50000 | Kemasan: Kertas Bungkus
+[2026-12-16 16:59:26] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: kua nastar | Qty: 35 | Diskon: Rp 280000 | Total: Rp 2520000 | Kemasan: Box Hampers Premium
+[2026-12-16 17:00:29] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: kue talam | Qty: 5 | Diskon: Rp 1750 | Total: Rp 33250 | Kemasan: Box Hampers Premium
+[2026-12-16 17:00:29] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: getuk | Qty: 5 | Diskon: Rp 1250 | Total: Rp 23750 | Kemasan: Box Hampers Premium
+[2026-12-16 17:00:29] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: kua nastar | Qty: 1 | Diskon: Rp 0 | Total: Rp 80000 | Kemasan: Box Hampers Premium

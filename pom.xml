@@ -16,65 +16,65 @@
     <dependencies>
         <dependency>
             <groupId>org.openjfx</groupId>
-            <artifactId>javafx-base</artifactId>
+            <artifactId>javafx-controls</artifactId>
             <version>${javafx.version}</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/lib/javafx-base-23.0.2-win.jar</systemPath>
+            <classifier>win</classifier>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>${javafx.version}</version>
+            <classifier>win</classifier>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-graphics</artifactId>
             <version>${javafx.version}</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/lib/javafx-graphics-23.0.2-win.jar</systemPath>
+            <classifier>win</classifier>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
-            <artifactId>javafx-controls</artifactId>
+            <artifactId>javafx-base</artifactId>
             <version>${javafx.version}</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/lib/javafx-controls-23.0.2-win.jar</systemPath>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-media</artifactId>
-            <version>${javafx.version}</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/lib/javafx-media-23.0.2-win.jar</systemPath>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-web</artifactId>
-            <version>${javafx.version}</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/lib/javafx-web-23.0.2-win.jar</systemPath>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-swing</artifactId>
-            <version>${javafx.version}</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/lib/javafx-swing-23.0.2-win.jar</systemPath>
+            <classifier>win</classifier>
         </dependency>
     </dependencies>
 
     <build>
         <plugins>
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>21</source>
+                    <target>21</target>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.6.1</version>
+                <executions>
+                    <execution>
+                        <id>copy-dependencies</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/lib</outputDirectory>
+                            <includeScope>runtime</includeScope>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
-                <version>3.5.0</version>
+                <version>3.6.3</version>
                 <configuration>
-                    <executable>java</executable>
-                    <arguments>
-                        <argument>--module-path</argument>
-                        <argument>${project.basedir}/lib</argument>
-                        <argument>--add-modules</argument>
-                        <argument>javafx.controls,javafx.graphics,javafx.base,javafx.media,javafx.web,javafx.swing</argument>
-                        <argument>-classpath</argument>
-                        <classpath/>
-                        <argument>com.mycompany.smartbakerystore.Launcher</argument>
-                    </arguments>
+                    <mainClass>com.mycompany.smartbakerystore.MainBakery</mainClass>
                 </configuration>
             </plugin>
         </plugins>

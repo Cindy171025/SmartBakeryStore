@@ -12,9 +12,9 @@ import java.util.Scanner;
 
 public class SmartBakeryStore {
     private String namaToko;
-    private DapurProduksi dapurUtama; // KOMPOSISI (Composition)
-    private ArrayList<Kue> daftarKue; // AGREGASI (Aggregation - ArrayList)
-    private HashMap<String, Pelanggan> dataPelanggan; // AGREGASI (Aggregation - HashMap)
+    private DapurProduksi dapurUtama;
+    private ArrayList<Kue> daftarKue;
+    private HashMap<String, Pelanggan> dataPelanggan;
 
     public SmartBakeryStore(String namaToko) {
         this.namaToko = namaToko;
@@ -32,9 +32,28 @@ public class SmartBakeryStore {
         return dapurUtama != null ? dapurUtama.toString() : "Dapur Utama Pusat";
     }
 
+    public void setNamaToko(String namaToko) {
+        if (namaToko != null && !namaToko.isBlank()) {
+            this.namaToko = namaToko.trim();
+        }
+    }
+
     public void tambahKue(Kue k) {
         daftarKue.add(k);
         System.out.println("-> Sukses! Kue ditambahkan ke etalase. (Total: " + daftarKue.size() + ")");
+    }
+
+    public void hapusKue(int index) {
+        if (index < 0 || index >= daftarKue.size()) {
+            throw new IndexOutOfBoundsException("Indeks kue tidak valid.");
+        }
+        daftarKue.remove(index);
+        Kue.totalKueBerhasilDibuat = daftarKue.size();
+    }
+
+    public boolean isIdPelangganTerdaftar(String id) {
+        if (id == null) return false;
+        return dataPelanggan.containsKey(id.trim().toUpperCase());
     }
 
     public void tambahPelanggan(Pelanggan p) {
@@ -58,6 +77,19 @@ public class SmartBakeryStore {
         }
     }
 
+    public Kue cariKueObjek(String keyword) throws ProdukKueTidakDitemukanException {
+        if (keyword == null || keyword.trim().isEmpty()) {
+            throw new ProdukKueTidakDitemukanException("Nama kue tidak boleh kosong.");
+        }
+        String target = keyword.trim();
+        for (Kue k : daftarKue) {
+            if (k.getNama().equalsIgnoreCase(target)) {
+                return k;
+            }
+        }
+        throw new ProdukKueTidakDitemukanException("Produk kue dengan nama '" + target + "' tidak terdaftar di etalase toko.");
+    }
+
     public void cariKue(String keyword) throws ProdukKueTidakDitemukanException {
         System.out.println("\nMencari Kue dengan Nama: " + keyword);
         boolean ketemu = false;
@@ -74,24 +106,16 @@ public class SmartBakeryStore {
     }
 
     public String cariKueEksakTeks(String keyword) throws ProdukKueTidakDitemukanException {
-        if (keyword == null || keyword.trim().isEmpty()) {
-            throw new ProdukKueTidakDitemukanException("Masukkan nama kue yang ingin dicek di etalase.");
+        Kue k = cariKueObjek(keyword);
+        StringBuilder sb = new StringBuilder();
+        sb.append("Ditemukan: ").append(k.getInfoTeks());
+        if (k instanceof DapatDiskon) {
+            sb.append(" [Dapat Diskon]");
         }
-        String target = keyword.trim();
-        for (Kue k : daftarKue) {
-            if (k.getNama().equalsIgnoreCase(target)) {
-                StringBuilder sb = new StringBuilder();
-                sb.append("Ditemukan: ").append(k.getInfoTeks());
-                if (k instanceof DapatDiskon) {
-                    sb.append(" [Dapat Diskon]");
-                }
-                if (k instanceof DapatDibungkus) {
-                    sb.append(" [Dapat Dibungkus]");
-                }
-                return sb.toString();
-            }
+        if (k instanceof DapatDibungkus) {
+            sb.append(" [Dapat Dibungkus]");
         }
-        throw new ProdukKueTidakDitemukanException("Produk kue dengan nama '" + target + "' tidak terdaftar di etalase toko.");
+        return sb.toString();
     }
 
     public String cariPelangganTeks(String id) {
@@ -120,7 +144,6 @@ public class SmartBakeryStore {
         }
     }
 
-    // SERIALIZATION: Membekukan ArrayList kue & HashMap pelanggan ke file .dat
     public void simpanDataKeFile() {
         try {
             FileOutputStream fileKeluar = new FileOutputStream("data_bakery.dat");
@@ -136,7 +159,6 @@ public class SmartBakeryStore {
         }
     }
 
-    // DESERIALIZATION: Menghidupkan kembali data dari file .dat
     @SuppressWarnings("unchecked")
     public void muatDataDariFile() {
         try {
@@ -160,7 +182,6 @@ public class SmartBakeryStore {
         }
     }
 
-    // FILE I/O READ: Membaca riwayat transaksi dari log_transaksi.txt
     public void bacaLogTransaksi() {
         System.out.println("\n--- RIWAYAT LOG TRANSAKSI ---");
         try {
