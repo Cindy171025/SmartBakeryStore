@@ -8,7 +8,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.RadioButton?>
-<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
@@ -23,268 +22,209 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefWidth="960" prefHeight="660"
+<BorderPane prefWidth="960.0" prefHeight="660.0"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.mycompany.smartbakerystore.DashboardController">
+            fx:controller="com.mycompany.smartbakerystore.controller.DashboardController">
 
     <fx:define>
         <ToggleGroup fx:id="tgJenisKue"/>
     </fx:define>
 
     <top>
-        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: #7c2d12;">
+        <HBox spacing="12.0" alignment="CENTER_LEFT" style="-fx-background-color: #7c2d12;">
             <padding>
-                <Insets top="12" right="20" bottom="12" left="20"/>
+                <Insets top="12.0" right="16.0" bottom="12.0" left="16.0"/>
             </padding>
-            <Label fx:id="lblJudulToko" text="SMART BAKERY STORE"
-                   style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblNamaToko" text="SMART BAKERY STORE"
+                   style="-fx-text-fill: #ffffff; -fx-font-size: 18px; -fx-font-weight: bold;"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="lblKasirAktif" text="Kasir: -"
-                   style="-fx-text-fill: #ffedd5; -fx-font-size: 13px;"/>
-            <Button fx:id="btnUbahNamaToko" text="Ubah Nama Toko"
-                    onAction="#handleUbahNamaToko"
-                    style="-fx-background-color: #b45309; -fx-text-fill: white;"/>
-            <Button fx:id="btnSimpanData" text="Simpan (.dat)"
-                    onAction="#handleSimpanData"
-                    style="-fx-background-color: #15803d; -fx-text-fill: white; -fx-font-weight: bold;"/>
-            <Button fx:id="btnLogout" text="Logout"
-                    onAction="#handleLogout"
-                    style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Label fx:id="lblRingkasan" text="Kue: 0 | Pelanggan: 0"
+                   style="-fx-text-fill: #ffedd5; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+            <Button text="Ubah Nama Toko" onAction="#handleUbahNamaToko"/>
+            <Button text="Simpan Data" onAction="#handleSimpanData"/>
+            <Button text="Keluar" onAction="#handleLogout"/>
         </HBox>
     </top>
 
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE">
-            <Tab text="Etalase Kue">
-                <HBox spacing="18">
+            <Tab text="Katalog &amp; Form Kue">
+                <HBox spacing="14.0">
                     <padding>
-                        <Insets top="15" right="15" bottom="15" left="15"/>
+                        <Insets top="14.0" right="14.0" bottom="14.0" left="14.0"/>
                     </padding>
 
-                    <ScrollPane fitToWidth="true" prefWidth="430" style="-fx-background-color: transparent;">
-                        <VBox spacing="8">
-                            <padding>
-                                <Insets top="5" right="10" bottom="5" left="5"/>
-                            </padding>
+                    <VBox spacing="10.0" prefWidth="390.0" onKeyPressed="#handleKeyFormKue"
+                          style="-fx-background-color: #fff7ed; -fx-border-color: #fed7aa; -fx-border-radius: 6; -fx-background-radius: 6;">
+                        <padding>
+                            <Insets top="12.0" right="12.0" bottom="12.0" left="12.0"/>
+                        </padding>
+                        <Label text="Input Kue Baru" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #7c2d12;"/>
 
-                            <Label text="Form Tambah Kue (FXML)"
-                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #7c2d12;"/>
-
-                            <Label text="Jenis Kue:"/>
-                            <HBox spacing="10">
-                                <RadioButton fx:id="rbKueKering" text="Kue Kering" selected="true"
-                                             toggleGroup="$tgJenisKue" onAction="#handlePilihJenis"/>
-                                <RadioButton fx:id="rbKueBasah" text="Kue Basah"
-                                             toggleGroup="$tgJenisKue" onAction="#handlePilihJenis"/>
-                                <RadioButton fx:id="rbKueTart" text="Kue Tart"
-                                             toggleGroup="$tgJenisKue" onAction="#handlePilihJenis"/>
-                                <RadioButton fx:id="rbKueTradisional" text="Tradisional"
-                                             toggleGroup="$tgJenisKue" onAction="#handlePilihJenis"/>
-                            </HBox>
-
-                            <GridPane hgap="10" vgap="4">
-                                <columnConstraints>
-                                    <ColumnConstraints prefWidth="135"/>
-                                    <ColumnConstraints prefWidth="240"/>
-                                </columnConstraints>
-                                <rowConstraints>
-                                    <RowConstraints minHeight="28"/>
-                                    <RowConstraints minHeight="16"/>
-                                    <RowConstraints minHeight="28"/>
-                                    <RowConstraints minHeight="16"/>
-                                    <RowConstraints minHeight="28"/>
-                                    <RowConstraints minHeight="16"/>
-                                    <RowConstraints minHeight="28"/>
-                                    <RowConstraints minHeight="16"/>
-                                    <RowConstraints minHeight="28"/>
-                                    <RowConstraints minHeight="16"/>
-                                </rowConstraints>
-
-                                <Label text="Nama Kue:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                                <TextField fx:id="tfNamaKue" promptText="Minimal 3 karakter (cth: Nastar Keju)"
-                                           GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-                                <Label fx:id="lblErrorNamaKue" text=""
-                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
-                                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-
-                                <Label text="Harga Dasar (Rp):" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-                                <TextField fx:id="tfHargaKue" promptText="Angka >= 0 (Tekan Enter)"
-                                           onKeyPressed="#handleKeyFormKue"
-                                           GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-                                <Label fx:id="lblErrorHargaKue" text=""
-                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
-                                       GridPane.columnIndex="1" GridPane.rowIndex="3"/>
-
-                                <Label text="Kategori:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
-                                <ComboBox fx:id="cbKategoriKue" promptText="Pilih Kategori" prefWidth="240"
-                                          GridPane.columnIndex="1" GridPane.rowIndex="4"/>
-                                <Label fx:id="lblErrorKategoriKue" text=""
-                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
-                                       GridPane.columnIndex="1" GridPane.rowIndex="5"/>
-
-                                <Label text="Tanggal Masuk:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
-                                <DatePicker fx:id="dpTanggalMasuk" prefWidth="240"
-                                            GridPane.columnIndex="1" GridPane.rowIndex="6"/>
-                                <Label fx:id="lblErrorTanggalKue" text=""
-                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
-                                       GridPane.columnIndex="1" GridPane.rowIndex="7"/>
-
-                                <Label fx:id="lblKhususKue" text="Jumlah Pcs:" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
-                                <TextField fx:id="tfKhususKue" promptText="Contoh: 24"
-                                           onKeyPressed="#handleKeyFormKue"
-                                           GridPane.columnIndex="1" GridPane.rowIndex="8"/>
-                                <Label fx:id="lblErrorKhususKue" text=""
-                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
-                                       GridPane.columnIndex="1" GridPane.rowIndex="9"/>
-                            </GridPane>
-
-                            <Label text="Catatan / Varian (Opsional):"/>
-                            <TextArea fx:id="taCatatanKue" promptText="Catatan rasa atau kemasan..."
-                                      prefRowCount="3" wrapText="true"/>
-
-                            <CheckBox fx:id="chkTersediaKue" text="Tersedia dijual di etalase" selected="true"/>
-
-                            <HBox spacing="10">
-                                <Button fx:id="btnTambahKue" text="Tambah Kue"
-                                        onAction="#handleAksiKue"
-                                        style="-fx-background-color: #15803d; -fx-text-fill: white; -fx-font-weight: bold;"/>
-                                <Button fx:id="btnResetKue" text="Reset Form"
-                                        onAction="#handleAksiKue"
-                                        style="-fx-background-color: #e7e5e4; -fx-text-fill: #292524;"/>
-                            </HBox>
-                        </VBox>
-                    </ScrollPane>
-
-                    <VBox spacing="10" HBox.hgrow="ALWAYS">
-                        <Label text="Daftar Kue Etalase (Klik Ganda = Detail | Klik Kanan = Info Cepat)"
-                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #7c2d12;"/>
-
-                        <HBox spacing="8" alignment="CENTER_LEFT">
-                            <TextField fx:id="tfCariKue" promptText="Live search nama kue..."
-                                       onKeyReleased="#handleLiveSearch" HBox.hgrow="ALWAYS"/>
-                            <Button fx:id="btnCariExactKue" text="Cari Nama (Dialog)"
-                                    onAction="#handleCariExactKue"/>
+                        <Label text="Jenis Kue:"/>
+                        <HBox spacing="10.0">
+                            <RadioButton fx:id="rbKueKering" text="Kue Kering" toggleGroup="$tgJenisKue" onAction="#handlePilihJenis"/>
+                            <RadioButton fx:id="rbKueBasah" text="Kue Basah" toggleGroup="$tgJenisKue" onAction="#handlePilihJenis"/>
+                        </HBox>
+                        <HBox spacing="10.0">
+                            <RadioButton fx:id="rbKueTart" text="Kue Tart" toggleGroup="$tgJenisKue" onAction="#handlePilihJenis"/>
+                            <RadioButton fx:id="rbKueTradisional" text="Kue Tradisional" toggleGroup="$tgJenisKue" onAction="#handlePilihJenis"/>
                         </HBox>
 
-                        <ListView fx:id="lvKue" onMouseClicked="#handleKlikDaftarKue" VBox.vgrow="ALWAYS"/>
+                        <GridPane hgap="8.0" vgap="8.0">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="110.0"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints minHeight="28.0"/>
+                                <RowConstraints minHeight="28.0"/>
+                                <RowConstraints minHeight="28.0"/>
+                                <RowConstraints minHeight="28.0"/>
+                                <RowConstraints minHeight="28.0"/>
+                            </rowConstraints>
 
-                        <HBox spacing="10">
-                            <Button fx:id="btnPilihKemasan" text="Pilih Kemasan (ChoiceDialog)"
-                                    onAction="#handlePilihKemasan"
-                                    style="-fx-background-color: #d97706; -fx-text-fill: white; -fx-font-weight: bold;"/>
-                            <Button fx:id="btnHapusKue" text="Hapus Terpilih (Konfirmasi)"
-                                    onAction="#handleHapusKue"
-                                    style="-fx-background-color: #dc2626; -fx-text-fill: white;"/>
+                            <Label text="Nama Kue:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtNamaKue" promptText="Contoh: Nastar Keju" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Harga Dasar:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtHargaDasar" promptText="Contoh: 10000" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Jumlah Pcs:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtJumlahPcs" promptText="Contoh: 20" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="Kategori:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbKategori" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                            <Label text="Tanggal Masuk:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <DatePicker fx:id="dpTanggalMasuk" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <Label text="Catatan / Varian:"/>
+                        <TextArea fx:id="txtCatatanVarian" prefRowCount="2" wrapText="true" promptText="Catatan rasa, topping, atau varian..."/>
+
+                        <CheckBox fx:id="chkTersediaEtalase" text="Tersedia di Etalase" selected="true"/>
+
+                        <HBox spacing="8.0">
+                            <Button fx:id="btnTambahKue" text="Tambah Kue" onAction="#handleAksiKue"
+                                    style="-fx-background-color: #9a3412; -fx-text-fill: #ffffff; -fx-font-weight: bold;"/>
+                            <Button fx:id="btnResetForm" text="Reset Form" onAction="#handleAksiKue"/>
+                            <Button text="Kemasan" onAction="#handlePilihKemasan"/>
                         </HBox>
+                    </VBox>
+
+                    <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                        <HBox spacing="8.0" alignment="CENTER_LEFT">
+                            <TextField fx:id="tfCariKue" promptText="Cari nama kue di etalase..." HBox.hgrow="ALWAYS" onKeyReleased="#handleLiveSearch"/>
+                            <Button text="Cari Tepat" onAction="#handleCariExactKue"/>
+                            <Button text="Detail" onAction="#handleLihatDetail"/>
+                            <Button text="Hapus" onAction="#handleHapusKue"/>
+                        </HBox>
+
+                        <ListView fx:id="lvKue" VBox.vgrow="ALWAYS" onMouseClicked="#handleKlikDaftarKue"/>
                     </VBox>
                 </HBox>
             </Tab>
 
             <Tab text="Pelanggan">
-                <HBox spacing="20">
+                <HBox spacing="14.0">
                     <padding>
-                        <Insets top="15" right="15" bottom="15" left="15"/>
+                        <Insets top="14.0" right="14.0" bottom="14.0" left="14.0"/>
                     </padding>
 
-                    <VBox spacing="8" prefWidth="380">
-                        <Label text="Registrasi Pelanggan (Validasi Regex &amp; Unik)"
-                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #7c2d12;"/>
+                    <VBox spacing="10.0" prefWidth="360.0"
+                          style="-fx-background-color: #fff7ed; -fx-border-color: #fed7aa; -fx-border-radius: 6; -fx-background-radius: 6;">
+                        <padding>
+                            <Insets top="12.0" right="12.0" bottom="12.0" left="12.0"/>
+                        </padding>
+                        <Label text="Registrasi Pelanggan" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #7c2d12;"/>
 
-                        <Label text="ID Pelanggan (Format PLG-XX, cth: PLG-01):"/>
-                        <TextField fx:id="tfIdPelanggan" promptText="Contoh: PLG-01"/>
-                        <Label fx:id="lblErrorIdPelanggan" text=""
-                               style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+                        <Label text="ID Pelanggan:"/>
+                        <TextField fx:id="txtIdPelanggan" promptText="Contoh: PLG-01"/>
 
-                        <Label text="Nama Pelanggan (Minimal 3 Karakter):"/>
-                        <TextField fx:id="tfNamaPelanggan" promptText="Contoh: Cindy"/>
-                        <Label fx:id="lblErrorNamaPelanggan" text=""
-                               style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+                        <Label text="Nama Pelanggan:"/>
+                        <TextField fx:id="txtNamaPelanggan" promptText="Contoh: Cindy Oktia"/>
 
-                        <Label text="Email Pelanggan (Format Regex):"/>
-                        <TextField fx:id="tfEmailPelanggan" promptText="contoh@email.com"/>
-                        <Label fx:id="lblErrorEmailPelanggan" text=""
-                               style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+                        <Label text="Email:"/>
+                        <TextField fx:id="txtEmailPelanggan" promptText="Contoh: cindy@example.com"/>
 
-                        <CheckBox fx:id="chkSetujuPelanggan" text="Pelanggan menyetujui kebijakan transaksi toko"/>
-                        <Label fx:id="lblErrorSetujuPelanggan" text=""
-                               style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
-
-                        <HBox spacing="10">
-                            <Button fx:id="btnDaftarPelanggan" text="Simpan Pelanggan"
-                                    onAction="#handleAksiPelanggan"
-                                    style="-fx-background-color: #b45309; -fx-text-fill: white; -fx-font-weight: bold;"/>
-                            <Button fx:id="btnResetPelanggan" text="Reset"
-                                    onAction="#handleAksiPelanggan"/>
+                        <HBox spacing="8.0">
+                            <Button fx:id="btnDaftarPelanggan" text="Simpan Pelanggan" onAction="#handleAksiPelanggan"
+                                    style="-fx-background-color: #9a3412; -fx-text-fill: #ffffff; -fx-font-weight: bold;"/>
+                            <Button fx:id="btnResetPelanggan" text="Reset" onAction="#handleAksiPelanggan"/>
                         </HBox>
                     </VBox>
 
-                    <VBox spacing="10" HBox.hgrow="ALWAYS">
-                        <Label text="Daftar Pelanggan Terdaftar"
-                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #7c2d12;"/>
+                    <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                        <HBox spacing="8.0" alignment="CENTER_LEFT">
+                            <TextField fx:id="txtCariPelanggan" promptText="Cari ID atau nama pelanggan..." HBox.hgrow="ALWAYS"/>
+                            <Button text="Cari Pelanggan" onAction="#handleCariPelanggan"/>
+                        </HBox>
+
                         <ListView fx:id="lvPelanggan" VBox.vgrow="ALWAYS"/>
                     </VBox>
                 </HBox>
             </Tab>
 
-            <Tab text="Transaksi &amp; Log">
-                <VBox spacing="12">
+            <Tab text="Transaksi &amp; Riwayat">
+                <VBox spacing="12.0">
                     <padding>
-                        <Insets top="15" right="15" bottom="15" left="15"/>
+                        <Insets top="14.0" right="14.0" bottom="14.0" left="14.0"/>
                     </padding>
 
-                    <Label text="Transaksi Pembelian Kue"
-                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #7c2d12;"/>
+                    <GridPane hgap="10.0" vgap="8.0"
+                              style="-fx-background-color: #fff7ed; -fx-border-color: #fed7aa; -fx-border-radius: 6; -fx-background-radius: 6;">
+                        <padding>
+                            <Insets top="12.0" right="12.0" bottom="12.0" left="12.0"/>
+                        </padding>
+                        <columnConstraints>
+                            <ColumnConstraints prefWidth="120.0"/>
+                            <ColumnConstraints prefWidth="220.0"/>
+                            <ColumnConstraints prefWidth="110.0"/>
+                            <ColumnConstraints prefWidth="180.0"/>
+                        </columnConstraints>
+                        <rowConstraints>
+                            <RowConstraints minHeight="28.0"/>
+                            <RowConstraints minHeight="28.0"/>
+                        </rowConstraints>
 
-                    <GridPane hgap="10" vgap="10">
-                        <Label text="Pelanggan:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                        <ComboBox fx:id="cbPilihPelanggan" promptText="Pilih pelanggan terdaftar..." prefWidth="320"
-                                  GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        <Label text="Pelanggan:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cmbPilihPelangganBeli" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
-                        <Label text="Pilih Kue:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                        <ComboBox fx:id="cbPilihKue" promptText="Pilih kue di etalase..." prefWidth="320"
-                                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        <Label text="Tanggal:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <DatePicker fx:id="dpTanggalTransaksi" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
 
-                        <Label text="Jumlah / Berat / Tier:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-                        <TextField fx:id="tfJumlahBeli" text="1" promptText="Contoh: 2 atau 1.5" prefWidth="320"
-                                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                        <Label text="Kue Awal:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cmbPilihKueBeli" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
-                        <Label text="Tanggal Transaksi:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
-                        <DatePicker fx:id="dpTanggalTransaksi" prefWidth="200"
-                                    GridPane.columnIndex="1" GridPane.rowIndex="3"/>
-
-                        <Button fx:id="btnProsesBeli" text="Proses Pembelian"
-                                onAction="#handleProsesBeli"
-                                style="-fx-background-color: #15803d; -fx-text-fill: white; -fx-font-weight: bold;"
-                                GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                        <Label text="Jumlah Awal:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtJumlahBeli" text="1" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
                     </GridPane>
+
+                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <Button fx:id="btnProsesBeli" text="Buka Keranjang &amp; Proses Pembelian" onAction="#handleProsesBeli"
+                                style="-fx-background-color: #9a3412; -fx-text-fill: #ffffff; -fx-font-weight: bold;"/>
+                        <Button fx:id="btnMuatLog" text="Muat Ulang Log" onAction="#handleMuatLog"/>
+                        <Button text="Refresh Riwayat" onAction="#handleRefreshRiwayat"/>
+                    </HBox>
 
                     <Separator/>
 
-                    <HBox spacing="10" alignment="CENTER_LEFT">
-                        <Label text="Riwayat Transaksi (log_transaksi.txt)"
-                               style="-fx-font-weight: bold; -fx-text-fill: #7c2d12;"/>
-                        <Button fx:id="btnMuatLog" text="Muat Ulang Log" onAction="#handleMuatLog"/>
-                    </HBox>
-
-                    <TextArea fx:id="taLogTransaksi" editable="false" VBox.vgrow="ALWAYS"
-                              style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;"/>
+                    <Label text="Log Riwayat Transaksi" style="-fx-font-weight: bold; -fx-text-fill: #7c2d12;"/>
+                    <TextArea fx:id="taLogTransaksi" editable="false" wrapText="true" VBox.vgrow="ALWAYS"/>
                 </VBox>
             </Tab>
         </TabPane>
     </center>
 
     <bottom>
-        <HBox spacing="15" alignment="CENTER_LEFT"
-              style="-fx-background-color: #fff7ed; -fx-border-color: #fed7aa; -fx-border-width: 1 0 0 0;">
+        <HBox spacing="10.0" alignment="CENTER_LEFT" style="-fx-background-color: #f3f4f6;">
             <padding>
-                <Insets top="8" right="15" bottom="8" left="15"/>
+                <Insets top="6.0" right="14.0" bottom="6.0" left="14.0"/>
             </padding>
-            <Label fx:id="lblStatusBar" text="Siap digunakan."
-                   style="-fx-font-size: 12px; -fx-text-fill: #44403c;"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="lblStatistik" text="Kue: 0 | Pelanggan: 0"
-                   style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #7c2d12;"/>
+            <Label fx:id="lblStatus" text="Siap." style="-fx-text-fill: #374151;"/>
         </HBox>
     </bottom>
+
 </BorderPane>

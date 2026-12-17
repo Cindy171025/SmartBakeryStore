@@ -33,3 +33,21 @@ Pelanggan: Suci (3) | Produk: getuk | Beli: 1 | Diskon: Rp 250 | Total: Rp 4750 
 [2026-12-16 17:00:29] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: kue talam | Qty: 5 | Diskon: Rp 1750 | Total: Rp 33250 | Kemasan: Box Hampers Premium
 [2026-12-16 17:00:29] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: getuk | Qty: 5 | Diskon: Rp 1250 | Total: Rp 23750 | Kemasan: Box Hampers Premium
 [2026-12-16 17:00:29] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: kua nastar | Qty: 1 | Diskon: Rp 0 | Total: Rp 80000 | Kemasan: Box Hampers Premium
+[2026-12-16 23:40:46] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: Nastar Keju | Qty: 1 | Diskon: Rp 0 | Total: Rp 10000 | Kemasan: Box Mika Kecil
+[2026-12-16 23:40:46] Tgl: 2026-12-16 | Pelanggan: cindy | Kue: Kue Talam | Qty: 1 | Diskon: Rp 0 | Total: Rp 10000 | Kemasan: Box Mika Kecil
+[2026-12-17 00:48:48] Tgl: 2026-12-17 | Pelanggan: cindy | Kue: nastarr | Qty: 2 | Diskon: Rp 0 | Total: Rp 220000 | Kemasan: Box Mika Kecil
+[2026-12-17 00:48:48] Tgl: 2026-12-17 | Pelanggan: cindy | Kue: talam | Qty: 1 | Diskon: Rp 0 | Total: Rp 5250 | Kemasan: Box Mika Kecil
+[2026-12-17 01:02:23] Tgl: 2026-12-17 | Pelanggan: cindy | Kue: nastarr | Qty: 10 | Diskon: Rp 180010 | Total: Rp 919990 | Kemasan: Beragam (nastarr (Box Hampers Premium): 10 pcs, talam (Box Mika Kecil): 10 pcs)
+[2026-12-17 01:02:23] Tgl: 2026-12-17 | Pelanggan: cindy | Kue: talam | Qty: 10 | Diskon: Rp 5260 | Total: Rp 47240 | Kemasan: Beragam (nastarr (Box Hampers Premium): 10 pcs, talam (Box Mika Kecil): 10 pcs)
+[2026-12-17 01:04:13] Tgl: 2026-12-17 | Pelanggan: cindy | Kue: nastarr | Qty: 10 | Diskon: Rp 165010 | Total: Rp 934990 | Kemasan: Box Kardus Sedang
+[2026-12-17 10:44:42] Tgl: 2026-12-17 | Pelanggan: cindy | Kue: talam | Qty: 50 | Diskon: Rp 26500 | Total: Rp 236000 | Kemasan: Box Mika Kecil
+[2026-12-17 11:04:04] Tgl: 2026-12-17 | Pelanggan: cindy | Kue: talam | Qty: 10 | Diskon: Rp 0 | Total: Rp 50000 | Kemasan: Beragam (talam [Box Mika Kecil]: 10 pcs, nastarr [Box Hampers Premium]: 20 pcs)
+[2026-12-17 11:04:04] Tgl: 2026-12-17 | Pelanggan: cindy | Kue: nastarr | Qty: 20 | Diskon: Rp 0 | Total: Rp 2000000 | Kemasan: Beragam (talam [Box Mika Kecil]: 10 pcs, nastarr [Box Hampers Premium]: 20 pcs)
+[2026-12-17 11:10:15] Tgl: 2026-12-17 | Pelanggan: cindy | Kue: talam | Qty: 20 | Diskon: Rp 10000 | Total: Rp 90000 | Kemasan: Beragam (talam [Box Kardus Sedang]: 20 pcs, nastarr [Box Hampers Premium]: 30 pcs)
+[2026-12-17 11:10:15] Tgl: 2026-12-17 | Pelanggan: cindy | Kue: nastarr | Qty: 30 | Diskon: Rp 300000 | Total: Rp 2700000 | Kemasan: Beragam (talam [Box Kardus Sedang]: 20 pcs, nastarr [Box Hampers Premium]: 30 pcs)
+[2026-12-17 11:10:15] Tgl: 2026-12-17 | Pelanggan: cindy | Qty: 50 pcs | Harga Kue: Rp 3100000 | Box: Rp 22500 | Diskon: Rp 310000 | Total Bayar: Rp 2812500 | Kemasan: Beragam (talam [Box Kardus Sedang]: 20 pcs, nastarr [Box Hampers Premium]: 30 pcs)
+[2026-12-17 11:19:01] Tgl: 2026-12-17 | Pelanggan: cindy | Kue: talam | Qty: 1 | Diskon: Rp 0 | Total: Rp 5000 | Kemasan: Beragam (talam [Box Mika Kecil]: 1 pcs, nastarr [Box Kardus Sedang]: 10 pcs)
+[2026-12-17 11:19:01] Tgl: 2026-12-17 | Pelanggan: cindy | Kue: nastarr | Qty: 10 | Diskon: Rp 50000 | Total: Rp 950000 | Kemasan: Beragam (talam [Box Mika Kecil]: 1 pcs, nastarr [Box Kardus Sedang]: 10 pcs)
+[2026-12-17 11:19:01] Tgl: 2026-12-17 | Pelanggan: cindy | Qty: 11 pcs | Harga Kue: Rp 1005000 | Box: Rp 12500 | Diskon: Rp 50000 | Total Bayar: Rp 967500 | Kemasan: Beragam (talam [Box Mika Kecil]: 1 pcs, nastarr [Box Kardus Sedang]: 10 pcs)
+[2026-12-17 11:22:08] Tgl: 2026-12-17 | Pelanggan: cindy | Kue: talam | Qty: 30 | Diskon: Rp 7500 | Total: Rp 142500 | Kemasan: Box Hampers Premium
+[2026-12-17 11:22:08] Tgl: 2026-12-17 | Pelanggan: cindy | Qty: 30 pcs | Harga Kue: Rp 150000 | Box: Rp 15000 | Diskon: Rp 7500 | Total Bayar: Rp 157500 | Kemasan: Box Hampers Premium
